@@ -4,6 +4,8 @@ A collection of small browser experiments: classic games, simulations, fractals 
 
 Live: https://sketchbook.akoskappel.dev/
 
+Case study: [akoskappel.dev/projects/sketchbook](https://akoskappel.dev/projects/sketchbook)
+
 | Category | Projects |
 | --- | --- |
 | Games | Snake, Pong, Tic Tac Toe, Minesweeper, 2048, Breakout, Connect Four, Blocks, Asteroids |
