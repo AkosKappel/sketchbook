@@ -22,6 +22,7 @@ class Particle {
     this.density = Math.random() * 10 + 2;
   }
 
+  // Returns whether the particle is still away from its place in the picture.
   update() {
     const radius = scale * 25;
     const dx = pointer.x - this.x;
@@ -37,6 +38,7 @@ class Particle {
       this.x -= (this.x - this.baseX) * returnSpeed;
       this.y -= (this.y - this.baseY) * returnSpeed;
     }
+    return Math.abs(this.x - this.baseX) + Math.abs(this.y - this.baseY) > 0.1;
   }
 
   draw() {
@@ -78,23 +80,37 @@ function layout() {
   const left = (width - grid.width * scale) / 2;
   const top = (height - grid.height * scale) / 2;
   particles = grid.pixels.map((pixel) => new Particle(left + pixel.x * scale, top + pixel.y * scale, pixel.color));
+  wake();
 }
+
+let frame = null;
+let settledFrames = 0;
 
 function animate() {
   // Translucent fill leaves short trails behind moving particles.
   ctx.fillStyle = 'rgb(11 13 18 / 0.25)';
   ctx.fillRect(0, 0, width, height);
+  let moving = false;
   for (const particle of particles) {
-    particle.update();
+    if (particle.update()) moving = true;
     particle.draw();
   }
-  requestAnimationFrame(animate);
+  // Once every particle is home and the trails have faded the picture is static, so the loop
+  // stops until the pointer or a resize changes something.
+  settledFrames = moving || pointer.active ? 0 : settledFrames + 1;
+  frame = settledFrames < 30 ? requestAnimationFrame(animate) : null;
+}
+
+function wake() {
+  settledFrames = 0;
+  frame ??= requestAnimationFrame(animate);
 }
 
 function trackPointer(event) {
   pointer.x = event.offsetX;
   pointer.y = event.offsetY;
   pointer.active = true;
+  wake();
 }
 
 canvas.addEventListener('pointermove', trackPointer);
@@ -112,4 +128,3 @@ setupImageInput('vault-boy.png', (image) => {
   grid = sampleImage(image);
   layout();
 });
-requestAnimationFrame(animate);
