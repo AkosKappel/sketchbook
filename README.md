@@ -1,6 +1,6 @@
 # SketchBook
 
-A collection of small browser experiments: classic games, simulations, fractals and canvas effects. Most were written while learning web development by following tutorials, then cleaned up, fixed and redesigned in 2026. Minesweeper, 2048, Maze, Sorting, Langton's Ant, Reaction-Diffusion, Mandelbrot, Double Pendulum, Flow Field, Breakout, Connect Four, Blocks, Asteroids and Falling Sand were added in 2026.
+A collection of small browser experiments: classic games, simulations, fractals and canvas effects. The older ones were written while learning web development by following tutorials, then cleaned up, fixed and redesigned; the rest are newer experiments.
 
 Live: https://sketchbook.akoskappel.dev/
 
@@ -23,7 +23,7 @@ Plain HTML, CSS and JavaScript with no build step. The p5.js projects use a vend
 index.html          landing page
 projects.js         project and category list the landing page is rendered from
 collection.js       renders the filters and project cards
-shared/             base stylesheet, canvas sizing, image input and confetti helpers, favicon
+shared/             base stylesheet, canvas sizing, image input, confetti and best score helpers, favicon
 lib/p5.min.js       p5.js 1.11.13
 thumbs/             landing page previews
 <Project>/          one folder per project, opened via <Project>/index.html
