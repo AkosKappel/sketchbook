@@ -41,7 +41,7 @@ let asteroids = [];
 let debris = []; // flying line segments
 let particles = [];
 let score = 0;
-let best = loadBest();
+let best = loadNumber('asteroids-best') || 0;
 let lives = START_LIVES;
 let wave = 0;
 let fireCooldown = 0;
@@ -464,7 +464,7 @@ function addScore(points) {
   score += points;
   if (score > best) {
     best = score;
-    saveBest(best);
+    saveNumber('asteroids-best', best);
   }
   showStats();
 }
@@ -496,22 +496,6 @@ function handleAction() {
   }
   if (state === 'over') newGame();
   setState('running');
-}
-
-function loadBest() {
-  try {
-    return Number(localStorage.getItem('asteroids-best')) || 0;
-  } catch {
-    return 0;
-  }
-}
-
-function saveBest(value) {
-  try {
-    localStorage.setItem('asteroids-best', value);
-  } catch {
-    // storage unavailable (private mode), the best score just isn't kept
-  }
 }
 
 // Input

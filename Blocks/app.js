@@ -59,25 +59,9 @@ function updateStats() {
   outputs.score.value = game.score;
   outputs.lines.value = game.lines;
   outputs.level.value = game.level;
-  const best = Math.max(game.score, loadBest());
-  if (best === game.score) saveBest(best);
+  const best = Math.max(game.score, loadNumber('blocks-best') || 0);
+  if (best === game.score) saveNumber('blocks-best', best);
   outputs.best.value = best;
-}
-
-function loadBest() {
-  try {
-    return Number(localStorage.getItem('blocks-best')) || 0;
-  } catch {
-    return 0;
-  }
-}
-
-function saveBest(value) {
-  try {
-    localStorage.setItem('blocks-best', value);
-  } catch {
-    // storage unavailable (private mode), the best score just isn't kept
-  }
 }
 
 function frame(now) {

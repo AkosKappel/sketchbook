@@ -2,7 +2,7 @@ let cellSize;
 let snake;
 let apple;
 let state = 'ready'; // ready | running | paused | dying | over
-let best = loadBest();
+let best = loadNumber('snake-best') || 0;
 let moveFrames = 0;
 let dyingFrames = 0;
 let pieces = []; // the body segments flying apart after a crash
@@ -138,7 +138,7 @@ function drawBoard() {
 function gameOver() {
   if (snake.score > best) {
     best = snake.score;
-    saveBest(best);
+    saveNumber('snake-best', best);
     bestOutput.value = best;
   }
   if (reducedMotion) {
@@ -222,20 +222,4 @@ function setupSwipe(element) {
       handleDirection(dy > 0 ? DIRECTION.down : DIRECTION.up);
     }
   });
-}
-
-function loadBest() {
-  try {
-    return Number(localStorage.getItem('snake-best')) || 0;
-  } catch {
-    return 0;
-  }
-}
-
-function saveBest(value) {
-  try {
-    localStorage.setItem('snake-best', value);
-  } catch {
-    // storage unavailable (private mode), the best score just isn't kept
-  }
 }

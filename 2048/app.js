@@ -131,8 +131,8 @@ function canMove() {
 
 function updateScore() {
   scoreOutput.value = score;
-  const best = Math.max(score, loadBest());
-  if (best === score) saveBest(score);
+  const best = Math.max(score, loadNumber('2048-best') || 0);
+  if (best === score) saveNumber('2048-best', score);
   bestOutput.value = best;
 }
 
@@ -142,22 +142,6 @@ function showOverlay(title, text, button) {
   overlayButton.textContent = button;
   overlay.hidden = false;
   overlayButton.focus();
-}
-
-function loadBest() {
-  try {
-    return Number(localStorage.getItem('2048-best')) || 0;
-  } catch {
-    return 0;
-  }
-}
-
-function saveBest(value) {
-  try {
-    localStorage.setItem('2048-best', value);
-  } catch {
-    // storage unavailable (private mode), the best score just isn't kept
-  }
 }
 
 function fitBoard() {

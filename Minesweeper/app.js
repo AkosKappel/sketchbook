@@ -38,7 +38,7 @@ function newGame() {
   openCount = 0;
   timeOutput.value = 0;
   statusOutput.textContent = 'Click any cell to start';
-  bestOutput.value = loadBest() ?? '–';
+  bestOutput.value = loadNumber(bestKey()) ?? '–';
 
   boardElement.replaceChildren();
   boardElement.style.setProperty('--cols', cols);
@@ -146,9 +146,9 @@ function win() {
   clearInterval(timer);
   const seconds = elapsedSeconds();
   timeOutput.value = seconds;
-  const best = loadBest();
+  const best = loadNumber(bestKey());
   if (best === null || seconds < best) {
-    saveBest(seconds);
+    saveNumber(bestKey(), seconds);
     bestOutput.value = seconds;
     statusOutput.textContent = `Cleared in ${seconds} s, a new best!`;
   } else {
@@ -217,6 +217,10 @@ function updateMinesLeft() {
   minesOutput.value = level.mines - cells.filter((cell) => cell.flag).length;
 }
 
+function bestKey() {
+  return `minesweeper-best-${difficultySelect.value}`;
+}
+
 function elapsedSeconds() {
   return Math.floor((performance.now() - startTime) / 1000);
 }
@@ -225,23 +229,6 @@ function fitBoard() {
   // 32px of stage padding, 2px gaps and border around the cells
   const size = Math.min((stage.clientWidth - 36) / cols - 2, (stage.clientHeight - 36) / rows - 2, 44);
   boardElement.style.setProperty('--cell', `${Math.max(14, Math.floor(size))}px`);
-}
-
-function loadBest() {
-  try {
-    const value = localStorage.getItem(`minesweeper-best-${difficultySelect.value}`);
-    return value === null ? null : Number(value);
-  } catch {
-    return null;
-  }
-}
-
-function saveBest(seconds) {
-  try {
-    localStorage.setItem(`minesweeper-best-${difficultySelect.value}`, seconds);
-  } catch {
-    // storage unavailable (private mode), the best time just isn't kept
-  }
 }
 
 // Input: click to reveal, right-click or long-press to flag, F to flag the focused cell, or flag mode for touch.

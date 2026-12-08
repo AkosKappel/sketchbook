@@ -25,7 +25,7 @@ let state = 'ready'; // ready | running | paused | cleared | over
 let score = 0;
 let lives = LIVES;
 let level = 1;
-let best = loadBest();
+let best = loadNumber('breakout-best') || 0;
 let bricks = []; // { row, col, hp, maxHp }
 let ball = { x: 0, y: 0, dx: 0, dy: -1, wait: 0, trail: [] }; // (dx, dy) is a unit direction
 let paddleX = 0; // center of the paddle
@@ -265,7 +265,7 @@ function animate(now) {
 function showStats() {
   if (score > best) {
     best = score;
-    saveBest(best);
+    saveNumber('breakout-best', best);
   }
   outputs.score.value = score;
   outputs.lives.value = lives;
@@ -298,22 +298,6 @@ function handleAction() {
     showStats();
   }
   setState('running');
-}
-
-function loadBest() {
-  try {
-    return Number(localStorage.getItem('breakout-best')) || 0;
-  } catch {
-    return 0;
-  }
-}
-
-function saveBest(value) {
-  try {
-    localStorage.setItem('breakout-best', value);
-  } catch {
-    // storage unavailable (private mode), the best score just isn't kept
-  }
 }
 
 const STEER_KEYS = ['arrowleft', 'arrowright', 'a', 'd'];
